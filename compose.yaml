@@ -1,0 +1,36 @@
+x-db: &db
+  POSTGRES_USER: purchase
+  POSTGRES_DB: purchase
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+  POSTGRES_HOST: db
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment: *db
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "purchase", "-d", "purchase"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  migrate:
+    build: .
+    environment: *db
+    command: python -m scripts.create_schema
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+  app:
+    build: .
+    environment: *db
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+volumes:
+  data:
