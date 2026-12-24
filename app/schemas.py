@@ -5,7 +5,9 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Role = Literal["initiator", "manager", "finance", "procurement", "system"]
-Status = Literal["DRAFT", "ON_REVIEW", "CHECKING", "APPROVED", "REJECTED", "EXPIRED"]
+Status = Literal[
+    "DRAFT", "ON_REVIEW", "CHECKING", "APPROVED", "COMPLETED", "REJECTED", "EXPIRED"
+]
 Product = Annotated[str, Field(min_length=1, max_length=255)]
 Quantity = Annotated[int, Field(strict=True, gt=0, le=2147483647)]
 Price = Annotated[Decimal, Field(gt=0, max_digits=12, decimal_places=2)]
