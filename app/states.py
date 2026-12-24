@@ -44,7 +44,12 @@ class DraftState(State):
 
 
 class OnReviewState(State):
-    roles = {"approve":"manager","reject":"manager","revise":"manager","expire":"system"}
+    roles = {
+        "approve": "manager",
+        "reject": "manager",
+        "revise": "manager",
+        "expire": "system",
+    }
 
     def approve(self, item, fields):
         item.status = "CHECKING"
@@ -58,7 +63,11 @@ class OnReviewState(State):
 
 
 class CheckingState(State):
-    roles = {"check_finance":"finance","check_purchase":"procurement","finalize_checks":"system"}
+    roles = {
+        "check_finance": "finance",
+        "check_purchase": "procurement",
+        "finalize_checks": "system",
+    }
 
     def check_finance(self, item, fields):
         require(item.finance_result == "PENDING", "Бюджет уже проверен")
@@ -76,7 +85,7 @@ class CheckingState(State):
 
 
 class ApprovedState(State):
-    roles = {"revise":"procurement","complete":"procurement"}
+    roles = {"revise": "procurement", "complete": "procurement"}
 
     def complete(self, item, fields):
         item.status = "COMPLETED"
@@ -94,4 +103,12 @@ class ExpiredState(State):
     pass
 
 
-STATES = {"DRAFT":DraftState(),"ON_REVIEW":OnReviewState(),"CHECKING":CheckingState(),"APPROVED":ApprovedState(),"COMPLETED":CompletedState(),"REJECTED":RejectedState(),"EXPIRED":ExpiredState()}
+STATES = {
+    "DRAFT": DraftState(),
+    "ON_REVIEW": OnReviewState(),
+    "CHECKING": CheckingState(),
+    "APPROVED": ApprovedState(),
+    "COMPLETED": CompletedState(),
+    "REJECTED": RejectedState(),
+    "EXPIRED": ExpiredState(),
+}
