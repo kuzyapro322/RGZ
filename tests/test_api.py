@@ -166,4 +166,4 @@ def test_health():
 
 
 def test_health_http_code():
-    assert api.get("/health").status_code == 503
+    assert api.get("/health").status_code == 200
