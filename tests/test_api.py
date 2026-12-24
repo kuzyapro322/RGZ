@@ -163,3 +163,7 @@ def test_list():
 
 def test_health():
     assert api.get("/health").json() == {"status": "ok", "db": "ok"}
+
+
+def test_health_http_code():
+    assert api.get("/health").status_code == 503
