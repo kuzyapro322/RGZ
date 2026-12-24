@@ -1,0 +1,168 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Заявка на закупку" id="Purchase">
+    <mxGraphModel pageWidth="2380" pageHeight="680" grid="1" gridSize="10" page="1" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="initial" value="" style="shape=ellipse;strokeColor=#111111;fillColor=#111111;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="33" y="258" width="24" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="DRAFT" value="DRAFT&#10;Черновик" style="rounded=1;absoluteArcSize=1;arcSize=28;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=1;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="115" y="224" width="190" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="ON_REVIEW" value="ON_REVIEW&#10;На согласовании" style="rounded=1;absoluteArcSize=1;arcSize=28;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=1;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="545" y="224" width="220" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="CHECKING" value="CHECKING&#10;На параллельных проверках" style="shape=swimlane;startSize=76;swimlaneFillColor=#ffffff;collapsible=0;rounded=1;absoluteArcSize=1;arcSize=28;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=1;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="935" y="158" width="430" height="224" as="geometry"/>
+        </mxCell>
+        <mxCell id="APPROVED" value="APPROVED&#10;Согласована" style="rounded=1;absoluteArcSize=1;arcSize=28;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=1;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1650" y="224" width="200" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="COMPLETED" value="COMPLETED&#10;Закупка выполнена" style="rounded=1;absoluteArcSize=1;arcSize=28;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=1;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2040" y="224" width="240" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="EXPIRED" value="EXPIRED&#10;Истёк срок" style="rounded=1;absoluteArcSize=1;arcSize=28;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=1;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="310" y="519" width="200" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="REJECTED" value="REJECTED&#10;Отклонена" style="rounded=1;absoluteArcSize=1;arcSize=28;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=1;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="805" y="519" width="200" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="check0" value="check_finance [finance_result = PENDING]&#10;/ finance_result := PASS, если total_amount ≤ budget,&#10;иначе FAIL" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="CHECKING">
+          <mxGeometry x="2" y="80" width="426" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="check1" value="check_purchase [purchase_result = PENDING]&#10;/ purchase_result := PASS или FAIL" style="text;strokeColor=none;fillColor=none;fontFamily=Arial;fontSize=16;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="CHECKING">
+          <mxGeometry x="2" y="156" width="426" height="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="COMPLETEDend" value="" style="shape=ellipse;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="2333" y="253" width="34" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="COMPLETEDenddot" value="" style="shape=ellipse;strokeColor=#111111;fillColor=#111111;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="COMPLETEDend">
+          <mxGeometry x="6" y="6" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="REJECTEDend" value="" style="shape=ellipse;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="1068" y="548" width="34" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="REJECTEDenddot" value="" style="shape=ellipse;strokeColor=#111111;fillColor=#111111;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="REJECTEDend">
+          <mxGeometry x="6" y="6" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="EXPIREDend" value="" style="shape=ellipse;strokeColor=#111111;fillColor=#ffffff;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="218" y="548" width="34" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="EXPIREDenddot" value="" style="shape=ellipse;strokeColor=#111111;fillColor=#111111;fontFamily=Arial;fontSize=18;fontColor=#111111;fontStyle=0;strokeWidth=1.6;align=center;verticalAlign=middle;" vertex="1" parent="EXPIREDend">
+          <mxGeometry x="6" y="6" width="22" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="e0" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" parent="1" source="initial" target="DRAFT" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" parent="1" source="DRAFT" target="ON_REVIEW" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e1" value="submit [данные корректны]&#10;/ reset_checks()">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <mxPoint x="0.0" y="-31.0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=0.5;exitY=0.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" parent="1" source="ON_REVIEW" target="DRAFT" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="655" y="120"/>
+              <mxPoint x="210" y="120"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e2" value="revise [до истечения срока] / reset_checks()">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <mxPoint x="-0.5" y="-21.0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=0.5;exitY=0.0;entryX=0.2368421052631579;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" parent="1" source="APPROVED" target="DRAFT" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1750" y="49"/>
+              <mxPoint x="160" y="49"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e3" value="revise [закупка ещё не выполнена] / reset_checks()">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <mxPoint x="95.0" y="-21.0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" parent="1" source="ON_REVIEW" target="CHECKING" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e4" value="approve&#10;[срок не истёк]">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <mxPoint x="0.0" y="-31.0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=0.25;exitY=1.0;entryX=0.5;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" parent="1" source="ON_REVIEW" target="EXPIRED" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="477"/>
+              <mxPoint x="410" y="477"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e5" value="expire [истекли 3 календарных дня&#10;без решения руководителя]">
+          <mxGeometry relative="1" x="0.30279898218829526" as="geometry">
+            <mxPoint x="-60.0" y="-33.0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=0.75;exitY=1.0;entryX=0.25;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" parent="1" source="ON_REVIEW" target="REJECTED" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="477"/>
+              <mxPoint x="855" y="477"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e6" value="reject [до истечения срока]">
+          <mxGeometry relative="1" x="-0.5373563218390804" as="geometry">
+            <mxPoint x="105.0" y="58.5" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=0.5;exitY=1.0;entryX=0.75;entryY=0.0;exitPerimeter=0;entryPerimeter=0;" parent="1" source="CHECKING" target="REJECTED" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1150" y="477"/>
+              <mxPoint x="955" y="477"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e7" value="finalize_checks&#10;[обе проверки завершены&#10;и есть хотя бы один FAIL]">
+          <mxGeometry relative="1" x="0.15963855421686746" as="geometry">
+            <mxPoint x="237.5" y="-47.0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" parent="1" source="CHECKING" target="APPROVED" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e8" value="finalize_checks&#10;[оба результата равны PASS]">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <mxPoint x="0.5" y="-31.0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" parent="1" source="APPROVED" target="COMPLETED" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9label" style="edgeLabel;html=0;align=center;verticalAlign=middle;fontSize=17;fontFamily=Arial;fontColor=#111111;resizable=0;" vertex="1" connectable="0" parent="e9" value="complete [закупка&#10;выполнена]">
+          <mxGeometry relative="1" x="0.0" as="geometry">
+            <mxPoint x="0.0" y="-31.0" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" parent="1" source="COMPLETED" target="COMPLETEDend" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=1.0;exitY=0.5;entryX=0.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" parent="1" source="REJECTED" target="REJECTEDend" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" style="edgeStyle=none;rounded=0;endArrow=open;endFill=0;endSize=10;strokeColor=#111111;strokeWidth=1.6;exitX=0.0;exitY=0.5;entryX=1.0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;" parent="1" source="EXPIRED" target="EXPIREDend" edge="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
